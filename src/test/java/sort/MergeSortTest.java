@@ -41,3 +41,27 @@ public class MergeSortTest {
         assertArrayEquals(new int[]{42}, array);
     }
 }
+
+    @Test
+    void testDuplicates() {
+        int[] array = {5, 5, 5, 5, 5};
+        int[] expected = {5, 5, 5, 5, 5};
+        MergeSort.sort(array, new Metrics());
+        assertArrayEquals(expected, array);
+    }
+
+    @Test
+    void testReverseSorted() {
+        int[] array = {9, 8, 7, 6, 5, 4, 3, 2, 1};
+        int[] expected = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+        MergeSort.sort(array, new Metrics());
+        assertArrayEquals(expected, array);
+    }
+
+    @Test
+    void testAlreadySorted() {
+        int[] array = {1, 2, 3, 4, 5};
+        int[] expected = {1, 2, 3, 4, 5};
+        MergeSort.sort(array, new Metrics());
+        assertArrayEquals(expected, array);
+    }

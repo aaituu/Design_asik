@@ -27,3 +27,24 @@ public class QuickSortTest {
                    "Depth " + metrics.getMaxDepth() + " exceeds bound " + expectedMaxDepth);
     }
 }
+
+    @Test
+    public void testEmptyArray() {
+        int[] arr = {};
+        QuickSort.sort(arr, new Metrics());
+        assertArrayEquals(new int[]{}, arr);
+    }
+
+    @Test
+    public void testSingleElement() {
+        int[] arr = {42};
+        QuickSort.sort(arr, new Metrics());
+        assertArrayEquals(new int[]{42}, arr);
+    }
+
+    @Test
+    public void testDuplicates() {
+        int[] arr = {3, 1, 3, 1, 3};
+        QuickSort.sort(arr, new Metrics());
+        assertArrayEquals(new int[]{1, 1, 3, 3, 3}, arr);
+    }
